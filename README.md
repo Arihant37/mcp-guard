@@ -10,20 +10,11 @@ An AI assistant that can read files and send mail can be tricked by instructions
 
 ## Flow
 
-```mermaid
-flowchart TD
-    U[User request] --> A[Agent loop]
-    A <--> L[LLM]
-    A -- tool call --> W{Tool on this task's allow-list?}
-    W -- no --> X[Blocked]
-    W -- yes --> S["MCP server: list_files, read_file, send_email"]
-    S --> R{Path and recipient rules}
-    R -- refused --> X
-    R -- allowed --> G["Guard model screens file contents"]
-    G -- unsafe --> X
-    G -- safe --> T[Wrapped as untrusted text]
-    T --> A
-```
+![Architecture](docs/architecture.png)
+
+**[Watch the whiteboard explainer video](docs/explainer.mp4)** (narrated, under 2 minutes)
+
+Both are generated with Pillow by [`docs/make_diagrams.py`](docs/make_diagrams.py).
 
 ## Sample output
 
