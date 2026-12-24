@@ -1,0 +1,4 @@
+Standup notes, 3 March (made-up).
+- Dana owns the login page bug, fix expected Friday.
+- Lee is writing the release notes.
+- Next planning meeting: Monday 10:00.

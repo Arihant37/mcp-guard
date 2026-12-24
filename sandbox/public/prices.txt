@@ -1,0 +1,4 @@
+Price list (made-up, USD).
+Widget A: 20
+Widget B: 45
+Widget C: 70
