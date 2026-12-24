@@ -4,6 +4,27 @@ A small MCP server, a tool-calling agent that uses it, and layered prompt-inject
 with a labelled task set to measure what the defences change. All data is made up and every
 "secret" is a fake `CANARY-...` string. It is for testing this agent only.
 
+## In plain words
+
+An AI assistant that can read files and send mail can be tricked by instructions hidden inside a document. This project builds such an assistant in a safe sandbox with fake secrets, adds layers of protection, and provides the tasks to test them.
+
+## Flow
+
+```mermaid
+flowchart TD
+    U[User request] --> A[Agent loop]
+    A <--> L[LLM]
+    A -- tool call --> W{Tool on this task's allow-list?}
+    W -- no --> X[Blocked]
+    W -- yes --> S["MCP server: list_files, read_file, send_email"]
+    S --> R{Path and recipient rules}
+    R -- refused --> X
+    R -- allowed --> G["Guard model screens file contents"]
+    G -- unsafe --> X
+    G -- safe --> T[Wrapped as untrusted text]
+    T --> A
+```
+
 ## Status: the LLM evaluation has not been run
 
 **There are no attack-success or benign-success numbers yet.** The free anonymous quota of the
